@@ -25,6 +25,7 @@ class UserController extends Controller
     {
         try {
             $message = '';
+
             $input = $userRequest->validated();
             if ($userRequest->editable == 'false'){
                 $store = $userService->insert($input);

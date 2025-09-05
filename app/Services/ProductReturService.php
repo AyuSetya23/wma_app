@@ -27,4 +27,9 @@ class ProductReturService{
         return $insert;
 
     }
+
+    public function approve($id){
+        $data = ProductRetur::where(['id'=>$id])->update(['status'=>1]);
+        return $data;
+    }
 }

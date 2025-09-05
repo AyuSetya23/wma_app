@@ -26,6 +26,8 @@ class UserRequest extends FormRequest
             'name' => 'required',
             'email' => 'required',
             'password' => 'required',
+            'gender' => 'required',
+            'roles' => 'required',
             'email_verified_at' => 'nullable|date_format:Y-m-d H:i:s',
             'created_at' => 'nullable|date_format:Y-m-d H:i:s',
             'updated_at' => 'nullable|date_format:Y-m-d H:i:s',

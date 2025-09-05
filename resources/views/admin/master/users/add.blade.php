@@ -14,11 +14,7 @@
                         ><i class="mdi mdi-account-outline mdi-20px me-1"></i>Account</a
                         >
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pages-account-settings-notifications.html"
-                        ><i class="mdi mdi mdi-account-key mdi-20px me-1"></i>Access Role</a
-                        >
-                    </li>
+
                 </ul>
 
                 <div class="card mb-4">
@@ -60,7 +56,33 @@
                                         <input type="password" class="form-control" id="re-password" name="re-password"
                                                value="" placeholder="Re Enter Password"/>
                                         <label for="re-password">Re-Type Password</label>
+                                        <span id="password-tidak-sama" style="color: red; display:none">passwords are not the same</span>
                                     </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-outline">
+                                        <select class="form-select" id="gender" name="gender" aria-label="Gender">
+                                            <option value="0">-- Select Gender --</option>
+                                            <option value="L">Laki-Laki</option>
+                                            <option value="P">Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-outline">
+                                        <select class="form-select" id="roles" name="roles" aria-label="Product">
+                                            <option value="0">-- Select Roles --</option>
+                                            <option value="Owner">Owner</option>
+                                            <option value="Admin">Admin</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 gy-4">
+                                <div class="col-md-12">
+
                                 </div>
                             </div>
                             <div class="mt-4">
@@ -75,4 +97,20 @@
         </div>
     </div>
 
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+
+            $('#re-password').change(function () {
+                if($('#password').val() != $('#re-password').val()){
+                    $('#password-tidak-sama').show();
+                }else{
+                    $('#password-tidak-sama').hide();
+                }
+            });
+
+        });
+    </script>
 @endsection

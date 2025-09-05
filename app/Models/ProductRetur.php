@@ -23,6 +23,6 @@ class ProductRetur extends Model
 
     public function unit(): BelongsTo
     {
-        return $this->BelongsTo(Units::class, 'unit_code','code');
+        return $this->BelongsTo(Unit::class, 'unit_code','code');
     }
 }

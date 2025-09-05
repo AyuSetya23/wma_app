@@ -90,6 +90,7 @@
             <span class="menu-header-text">Master</span>
         </li>
 
+        @if(auth()->user()->roles == 'Owner')
         <!-- Pages -->
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -97,21 +98,13 @@
                 <div data-i18n="Pengguna">Pengguna</div>
             </a>
             <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="{{ route('admin.master.users.index') }}" class="menu-link">
-                        <div data-i18n="Pegawai">Pegawai</div>
-                    </a>
-                </li>
+
                 <li class="menu-item">
                     <a href="{{ route('admin.master.users.index') }}" class="menu-link">
                         <div data-i18n="User">User</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="pages-account-settings-notifications.html" class="menu-link">
-                        <div data-i18n="Role Access">Role Access</div>
-                    </a>
-                </li>
+
             </ul>
         </li>
 
@@ -138,6 +131,7 @@
                 </li>
             </ul>
         </li>
+        @endif
 
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">

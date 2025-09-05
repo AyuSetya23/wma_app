@@ -12,9 +12,9 @@ class ProductsService
         return $data;
     }
 
-    public function findById($id)
+    public function findById($code)
     {
-        $data = Products::where(['id'=>$id,'status' => 1])->first();
+        $data = Products::where(['code'=>$code,'status' => 1])->first();
         return $data;
     }
     public function insert($payload)
